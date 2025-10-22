@@ -7,6 +7,7 @@ import { registerOAuthRoutes } from "./oauth";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
+import { connectMongoDB } from "../db-mongo";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -28,6 +29,17 @@ async function findAvailablePort(startPort: number = 3000): Promise<number> {
 }
 
 async function startServer() {
+  // Connect to MongoDB
+  try {
+    await connectMongoDB();
+  } catch (error) {
+    if (process.env.NODE_ENV === "production") {
+      console.error("Failed to connect to MongoDB:", error);
+      process.exit(1);
+    }
+    // In development, continue without MongoDB
+  }
+
   const app = express();
   const server = createServer(app);
   // Configure body parser with larger size limit for file uploads

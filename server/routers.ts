@@ -2,6 +2,11 @@ import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
+import { customersRouter } from "./routers/customers";
+import { ticketsRouter } from "./routers/tickets";
+import { interactionsRouter } from "./routers/interactions";
+import { metricsRouter } from "./routers/metrics";
+import { aiRouter } from "./routers/ai";
 
 export const appRouter = router({
   system: systemRouter,
@@ -17,12 +22,12 @@ export const appRouter = router({
     }),
   }),
 
-  // TODO: add feature routers here, e.g.
-  // todo: router({
-  //   list: protectedProcedure.query(({ ctx }) =>
-  //     db.getUserTodos(ctx.user.id)
-  //   ),
-  // }),
+  customers: customersRouter,
+  tickets: ticketsRouter,
+  interactions: interactionsRouter,
+  metrics: metricsRouter,
+  ai: aiRouter,
 });
 
 export type AppRouter = typeof appRouter;
+
